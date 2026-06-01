@@ -1,0 +1,116 @@
+/* ============================================================
+   AI INTERVIEW PLATFORM — PREMIUM DARK THEME DESIGN SYSTEM
+   ============================================================ */
+
+/* ----- Design Tokens (CSS Custom Properties) ----- */
+:root {
+  /* Core Colors */
+  --color-bg: #0a0e27;
+  --color-bg-alt: #080b1f;
+  --color-surface: #131842;
+  --color-surface-light: #1a2050;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-strong: rgba(255, 255, 255, 0.1);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-glass-border-strong: rgba(255, 255, 255, 0.15);
+
+  /* Accent Colors */
+  --color-primary: #6c5ce7;
+  --color-primary-light: #a855f7;
+  --color-primary-dark: #5a4bd1;
+  --color-secondary: #00cec9;
+  --color-secondary-light: #55efc4;
+  --color-secondary-dark: #00b5b0;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #6c5ce7, #a855f7, #00cec9);
+  --gradient-primary-reverse: linear-gradient(315deg, #6c5ce7, #a855f7, #00cec9);
+  --gradient-bg: linear-gradient(135deg, #0a0e27 0%, #131842 40%, #1a1050 70%, #0a0e27 100%);
+  --gradient-surface: linear-gradient(145deg, rgba(108, 92, 231, 0.08), rgba(0, 206, 201, 0.05));
+  --gradient-btn: linear-gradient(135deg, #6c5ce7 0%, #a855f7 50%, #00cec9 100%);
+  --gradient-btn-hover: linear-gradient(135deg, #7b6ef0 0%, #b86aff 50%, #1eded9 100%);
+  --gradient-text: linear-gradient(135deg, #6c5ce7, #a855f7, #00cec9);
+  --gradient-glow: radial-gradient(circle at 50% 50%, rgba(108, 92, 231, 0.25), transparent 70%);
+
+  /* Text Colors */
+  --color-text-primary: #f0f0f0;
+  --color-text-secondary: #8892b0;
+  --color-text-muted: #5a6380;
+  --color-text-accent: #a855f7;
+
+  /* Semantic Colors */
+  --color-success: #00b894;
+  --color-success-light: #55efc4;
+  --color-danger: #ff6b6b;
+  --color-danger-light: #ff8787;
+  --color-warning: #fdcb6e;
+  --color-info: #74b9ff;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 3.75rem;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --shadow-glow-primary: 0 0 20px rgba(108, 92, 231, 0.3), 0 0 60px rgba(108, 92, 231, 0.1);
+  --shadow-glow-secondary: 0 0 20px rgba(0, 206, 201, 0.3), 0 0 60px rgba(0, 206, 201, 0.1);
+  --shadow-glow-mixed: 0 0 20px rgba(108, 92, 231, 0.2), 0 0 40px rgba(0, 206, 201, 0.1);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Z-Index */
+  --z-base: 1;
+  --z-overlay: 10;
+  --z-modal: 100;
+  --z-camera: 50;
+  --z-tooltip: 200;
+}
+

@@ -1,0 +1,83 @@
+/* =============================================================
+   CAMERA PREVIEW & SPEAKING INDICATORS
+   ============================================================= */
+
+.camera-container-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-glass-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.camera-container-card.speaking-glow {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 25px rgba(0, 206, 201, 0.35), var(--shadow-lg);
+}
+
+.camera-preview {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.camera-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-preview__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.camera-preview__icon {
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+/* Camera preview label */
+.camera-preview__label {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 4px var(--space-3);
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  backdrop-filter: blur(4px);
+  z-index: var(--z-base);
+}
+
+.camera-speaking-badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background: rgba(0, 206, 201, 0.15);
+  border: 1px solid var(--color-secondary);
+  color: var(--color-secondary-light);
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: var(--z-base);
+  animation: pulseMic 1.5s infinite;
+}

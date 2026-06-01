@@ -1,0 +1,8 @@
+/* AI Interview Platform — Aggregated Stylesheet */
+@import './variables.css';
+@import './global.css';
+@import './animations.css';
+@import './dashboard.css';
+@import './interview.css';
+@import './camera.css';
+@import './responsive.css';

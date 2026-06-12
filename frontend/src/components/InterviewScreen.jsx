@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import QuestionDisplay from './QuestionDisplay';
 import VoicePlayer from './VoicePlayer';
-import CameraPreview from './CameraPreview';
 import VoiceDebugger from './VoiceDebugger';
 
 function InterviewScreen({
@@ -10,7 +9,6 @@ function InterviewScreen({
   questionNumber,
   totalQuestions,
   status,
-  cameraStream,
   transcript,
   interimTranscript,
   error,
@@ -200,18 +198,8 @@ function InterviewScreen({
             </div>
           </div>
 
-          {/* Right Column: User Camera Card & Diagnostics */}
+          {/* Right Column: User Diagnostics */}
           <div className="interview-panel-right">
-            {/* User Camera Card with status glow */}
-            <div className={`camera-container-card ${status === 'listening' ? 'speaking-glow' : ''}`}>
-              <CameraPreview stream={cameraStream} />
-              {status === 'listening' && (
-                <div className="camera-speaking-badge">
-                  🎤 SPEAKING
-                </div>
-              )}
-            </div>
-
             {/* Voice Diagnostics Debugger Panel */}
             {status !== 'initializing' && (
               <VoiceDebugger

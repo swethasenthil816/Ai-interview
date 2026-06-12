@@ -11,7 +11,6 @@ import {
   isSpeechRecognitionSupported,
   isSpeechSynthesisSupported,
 } from '../services/speechService';
-import { requestCamera, stopCamera } from '../services/cameraService';
 
 const TOTAL_QUESTIONS = 5;
 
@@ -23,7 +22,6 @@ function Interview() {
   const [currentQuestion, setCurrentQuestion] = useState('');
   const [questionNumber, setQuestionNumber] = useState(1);
   const [status, setStatus] = useState('initializing');
-  const [cameraStream, setCameraStream] = useState(null);
   const [transcript, setTranscript] = useState('');
   const [interimTranscript, setInterimTranscript] = useState('');
   const [candidateName, setCandidateName] = useState('');
@@ -39,7 +37,6 @@ function Interview() {
   // Refs to track latest state in callbacks
   const sessionIdRef = useRef(null);
   const statusRef = useRef('initializing');
-  const cameraStreamRef = useRef(null);
   const isMountedRef = useRef(true);
   const questionNumberRef = useRef(1);
   const isKeyboardModeRef = useRef(false);
@@ -305,23 +302,6 @@ function Interview() {
       // Speak the welcome question instantly
       speakAndListen(welcomeMsg);
 
-      // 2. Request camera permissions in background
-      requestCamera()
-        .then((stream) => {
-          if (isMountedRef.current) {
-            setCameraStream(stream);
-            cameraStreamRef.current = stream;
-          } else {
-            stopCamera(stream);
-          }
-        })
-        .catch((err) => {
-          console.warn('Camera access failed:', err.message);
-          if (isMountedRef.current) {
-            setError(`Camera issue: ${err.message}. Continuing without video.`);
-          }
-        });
-
       // 3. Initialize backend session in background
       sessionIdPromiseRef.current = startInterview(role, experience)
         .then((data) => {
@@ -347,29 +327,13 @@ function Interview() {
       isMountedRef.current = false;
       stopListening();
       cancelSpeech();
-      if (cameraStreamRef.current) {
-        stopCamera(cameraStreamRef.current);
-        cameraStreamRef.current = null;
-      }
     };
   }, [role, experience]);
 
-  // Cleanup camera stream when it changes
-  useEffect(() => {
-    return () => {
-      if (cameraStream) {
-        stopCamera(cameraStream);
-      }
-    };
-  }, [cameraStream]);
 
   const handleGoHome = () => {
     stopListening();
     cancelSpeech();
-    if (cameraStreamRef.current) {
-      stopCamera(cameraStreamRef.current);
-      cameraStreamRef.current = null;
-    }
     navigate('/', { replace: true });
   };
 
@@ -401,7 +365,6 @@ function Interview() {
       questionNumber={questionNumber}
       totalQuestions={TOTAL_QUESTIONS}
       status={status}
-      cameraStream={cameraStream}
       transcript={transcript}
       interimTranscript={interimTranscript}
       error={error}
